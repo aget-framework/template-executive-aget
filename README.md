@@ -2,7 +2,7 @@
 
 > Enable strategic decisions with portfolio oversight and resource allocation
 
-**Version**: v3.40.1 | **Archetype**: Executive | **Skills**: 41 installed; 29 required universal
+**Version**: v3.40.2 | **Archetype**: Executive | **Skills**: 41 installed; 29 required universal
 
 ---
 
@@ -61,28 +61,37 @@ See: [`ontology/ONTOLOGY_executive.yaml`](ontology/ONTOLOGY_executive.yaml)
 
 ## Quick Start
 
+Once, a Python environment with the two packages the checks need:
+
 ```bash
-# 1. Clone the template
+python3 -m venv ~/.venvs/aget
+source ~/.venvs/aget/bin/activate
+python3 -m pip install pytest pyyaml
+```
+
+In every new terminal window, run the `source` line again first.
+
+Fetch the template:
+
+```bash
 git clone https://github.com/aget-framework/template-executive-aget.git my-executive-agent
 cd my-executive-agent
-
-# 2. Configure identity
-# Edit .aget/version.json:
-#   "agent_name": "my-executive-agent"
-#   "domain": "your-domain"
-
-# 3. Verify setup
-python3 -m pytest tests/ -v
-# Expected: All tests passing
 ```
+
+In `.aget/version.json`, change `"agent_name"` to `"my-executive-agent"` and keep every other line: the tests check them. Then test it:
+
+```bash
+python3 -m pytest tests/ -v
+```
+
+All tests should pass. Open your CLI agent from this same window and say "wake up".
 
 ### Try the Skills
 
-```bash
-# In Claude Code CLI
-/aget-make-decision    # Structure a strategic decision
-/aget-review-budget    # Review resource allocation
-```
+In your CLI agent:
+
+- `/aget-make-decision`: Structure a strategic decision
+- `/aget-review-budget`: Review resource allocation
 
 ---
 
@@ -114,7 +123,7 @@ Skills are provided by the template. Agents and rules directories are scaffolded
 
 | Attribute | Value |
 |-----------|-------|
-| **Framework** | [AGET v3.40.1](https://github.com/aget-framework/aget) |
+| **Framework** | [AGET v3.40.2](https://github.com/aget-framework/aget) |
 | **Archetype** | Executive |
 | **Skills** | 41 installed (29 required universal + 12 additional); see `.claude/skills/` |
 | **Ontology** | 6 concepts, 2 clusters |
@@ -142,4 +151,4 @@ Skills are provided by the template. Agents and rules directories are scaffolded
 
 **AGET Framework** | Apache 2.0 | [Issues](https://github.com/aget-framework/aget/issues)
 
-AGET version: 3.40.1
+AGET version: 3.40.2
